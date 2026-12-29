@@ -59,6 +59,54 @@ The orchestrator never does the heavy work itself and never trusts a self-report
 
 Copy `SKILL.md` into your Muse skills directory, and keep `templates/` alongside it. The templates are the working forms: role roster, task contract, delivery manifest, handover digest, stage map. `examples/contract.json` is a sample contract that passes `contract_check.py`.
 
+## Quickstart: build the loop and run one job through it
+
+Ten minutes, no vendor accounts needed — the tools are plain Python 3. You will run one job through the whole loop: contract → dispatch → budget → delivery → verification → close → handover.
+
+**1. Install the Skill.** Copy `SKILL.md` and `templates/` into your Muse skills directory. From then on, your Muse orchestrates by these rules.
+
+**2. Set up the seats.** Copy `templates/role-roster.md` and fill in which vendor/model in your setup takes each role. Remember the one hard rule: the review seat and the production seat are never the same vendor.
+
+**3. Write a contract for a real small job** (or start from the sample) and check it — an incomplete contract blocks everything downstream:
+
+```bash
+python3 tools/contract_check.py examples/contract.json
+```
+
+**4. Register the dispatch and open the budget** — the moment work is assigned, it exists in exactly one ledger:
+
+```bash
+python3 tools/dispatch_ledger.py --ledger ledger.json register --task example-001 --worker worker-a --contract-version 1
+python3 tools/budget_guard.py --state budget.json init --max-steps 20 --max-cost 2.0
+```
+
+Try registering the same task twice: the second attempt is refused. That is duplicate dispatch dying at the gate.
+
+**5. Let the worker deliver, then verify in layers.** The worker produces its artifact plus a manifest of fingerprints:
+
+```bash
+python3 tools/manifest_check.py --make delivery summary.md > manifest.json
+python3 tools/manifest_check.py delivery manifest.json        # layer 1: identity
+python3 tools/review_check.py examples/review.json             # layer 3: the shadow review's shape
+```
+
+Change one byte in the delivered file and re-run layer 1 — it blocks. That is the difference between a gate and a suggestion.
+
+**6. Close the job and write the handover**, so the next window (or tomorrow's you) picks up from files, not from memory:
+
+```bash
+python3 tools/dispatch_ledger.py --ledger ledger.json close --task example-001 --outcome done
+python3 tools/handover_digest.py state.json
+```
+
+**7. Test the gates themselves** before trusting them with real work:
+
+```bash
+python3 tests/run_tests.py   # 30 adversarial cases: empty, malformed, wrong-type, extreme, tampered
+```
+
+Once this loop runs clean on a toy job, point it at a real one: same contract discipline, same gates, bigger stakes.
+
 ## Sister package
 
 - [anti-degradation-audit-for-muse](https://github.com/liufei141748-bfm/anti-degradation-audit-for-muse) — the governance layer: keeping a long-lived personal agent from degrading over time (mutual review, error ledgers, delivery gates, window rotation).
