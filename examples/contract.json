@@ -1,0 +1,1 @@
+{"budget":{"max_cost":2.0,"max_steps":20},"delivery_format":"summary.md plus a delivery manifest (see templates/delivery-manifest.md)","goal":"Produce a one-page summary of the attached source document","hard_metrics":["at most 1 page","every figure traceable to the source"],"stop_conditions":["budget reached","source document unreadable"],"task_id":"example-001","version":"1"}

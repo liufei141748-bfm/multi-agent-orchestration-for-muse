@@ -20,9 +20,13 @@ The SKILL also maps the five hard problems of multi-agent orchestration (context
 
 Launchers solve the mould problem; this Skill solves the seam problem above the mould. They stack: launch your agents with any launcher, govern their collaboration with this framework. Orchestration by an agent, instead of orchestration by a human sitting at a console — the orchestrator here is Muse itself, and the human only supplies intent and decisions.
 
+## Reference tools
+
+`tools/` carries minimal, dependency-free Python 3 implementations of the three gates: `contract_check.py` (no contract, no work), `budget_guard.py` (step/cost ceiling enforced, exit 3 on overrun) and `manifest_check.py` (sha256 fingerprint verification for deliveries). See `tools/README.md` for usage and a smoke test. A checker nobody runs is decoration — wire them into your dispatch flow so a failing gate actually blocks the next step.
+
 ## Install
 
-Copy `SKILL.md` into your Muse skills directory, and keep `templates/` alongside it. The templates are the working forms: role roster, task contract, delivery manifest, handover digest, stage map.
+Copy `SKILL.md` into your Muse skills directory, and keep `templates/` alongside it. The templates are the working forms: role roster, task contract, delivery manifest, handover digest, stage map. `examples/contract.json` is a sample contract that passes `contract_check.py`.
 
 ## Sister package
 

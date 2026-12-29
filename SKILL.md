@@ -32,7 +32,7 @@ Every job gets a task contract before work starts, containing at least: the goal
 - If the contract is revised, all old work packs are void and re-issued. Nobody keeps working from an old pack.
 - Acceptance checks against the same contract. The worker and the checker never keep separate books.
 
-Template: `templates/task-contract.md`
+Template: `templates/task-contract.md`. Reference implementation: `tools/contract_check.py` validates a contract JSON for every required field; `examples/contract.json` passes it.
 
 ### 3. Minimal context packs: only what this job needs
 
@@ -50,7 +50,7 @@ Template: `templates/task-contract.md`
 
 Numbers count only when recomputed or traced to original records. A worker's self-reported numbers, scores, and completion status are not evidence; key figures are independently recomputed by the orchestrator or checked against the original source.
 
-Template: `templates/delivery-manifest.md`
+Template: `templates/delivery-manifest.md`. Reference implementation for layer 1: `tools/manifest_check.py` verifies that every artifact in a delivery exists and its sha256 matches the manifest.
 
 ### 5. Event-driven progression: no polling for progress
 
@@ -71,6 +71,8 @@ Template: `templates/handover-digest.md`
 - Every job carries a step/round budget and a cost ceiling, written into the contract and enforced by code or checklist — never by verbal agreement.
 - At budget, stop. The stop report states: what is done, where it is stuck, what is still missing. Never overspend to push through.
 - Outward actions, payments, deletions, and permission changes are never in automatic scope; they stop and wait for the user's decision.
+
+Reference implementation: `tools/budget_guard.py` — a per-job step/cost ledger whose `check` refuses (exit code 3) before any step that would exceed the ceiling.
 
 ## How one job flows end to end (stage map)
 
