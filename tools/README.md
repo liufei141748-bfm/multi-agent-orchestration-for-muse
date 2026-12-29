@@ -10,6 +10,15 @@ Minimal, dependency-free Python 3 implementations of the three gates the SKILL d
 | `dispatch_ledger.py` | One authoritative registry for task state: dispatch registers the task immediately; a second active registration of the same task is refused (exit 2) | 6 · Externalized memory / hard problem: duplicate dispatch |
 | `numeric_claim_check.py` | Flags every number in a report that does not trace to the source data file — where fabricated figures hide | 4 · numbers count only when traceable |
 | `handover_digest.py` | Renders a handover digest from a small state JSON, so a fresh window picks up where the last stopped | 6 · Externalized memory |
+| `review_check.py` | Enforces the shape of a shadow review: cross-vendor only, binary verdict, every finding carries evidence, no self-assessment scores | 4 · layer 3 (shadow review) |
+
+## Tests
+
+`tests/run_tests.py` exercises every tool on the happy path and on adversarial inputs (empty, malformed, wrong-type, extreme-value, tampered). House rule: a checker ships with adversarial samples or it does not ship. Run it after any change:
+
+```bash
+python3 tests/run_tests.py   # 30/30 passed
+```
 
 ## Quick smoke test
 

@@ -1,0 +1,1 @@
+{"findings":[{"evidence":"summary.md lines 1-28; figures match sources.json","finding":"Summary stays within one page and cites the source for every figure","severity":"note"}],"producer_vendor":"vendor-a","reviewer_vendor":"vendor-b","task_id":"example-001","verdict":"pass"}

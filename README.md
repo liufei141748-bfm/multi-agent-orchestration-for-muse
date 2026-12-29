@@ -53,7 +53,7 @@ The orchestrator never does the heavy work itself and never trusts a self-report
 
 ## Reference tools
 
-`tools/` carries minimal, dependency-free Python 3 implementations of the gates: `contract_check.py` (no contract, no work), `budget_guard.py` (step/cost ceiling enforced, exit 3 on overrun), `manifest_check.py` (sha256 fingerprint verification for deliveries), `dispatch_ledger.py` (single registry that refuses duplicate dispatch), `numeric_claim_check.py` (flags report numbers with no source) and `handover_digest.py` (renders handover digests from state). See `tools/README.md` for usage and a smoke test. A checker nobody runs is decoration — wire them into your dispatch flow so a failing gate actually blocks the next step.
+`tools/` carries minimal, dependency-free Python 3 implementations of the gates: `contract_check.py` (no contract, no work), `budget_guard.py` (step/cost ceiling enforced, exit 3 on overrun), `manifest_check.py` (sha256 fingerprint verification for deliveries), `dispatch_ledger.py` (single registry that refuses duplicate dispatch), `numeric_claim_check.py` (flags report numbers with no source), `handover_digest.py` (renders handover digests from state) and `review_check.py` (enforces the shadow review's shape: cross-vendor, binary verdict, evidence required, no self-scores). Every tool ships with adversarial self-tests — `python3 tests/run_tests.py` (30/30). See `tools/README.md` for usage. A checker nobody runs is decoration — wire them into your dispatch flow so a failing gate actually blocks the next step.
 
 ## Install
 

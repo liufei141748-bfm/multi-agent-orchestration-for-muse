@@ -44,8 +44,15 @@ def main():
     except (OSError, json.JSONDecodeError) as e:
         print(f"manifest_check: cannot read manifest: {e}")
         return 1
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("artifacts"), list):
+        print("manifest_check: INVALID manifest — expected an object with an 'artifacts' list. Delivery is blocked.")
+        return 2
     bad = 0
-    for item in manifest.get("artifacts", []):
+    for item in manifest["artifacts"]:
+        if not isinstance(item, dict) or "file" not in item or "sha256" not in item:
+            print(f"  MALFORMED entry: {item!r}")
+            bad += 1
+            continue
         path = os.path.join(base, item["file"])
         if not os.path.exists(path):
             print(f"  MISSING  {item['file']}")

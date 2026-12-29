@@ -50,7 +50,7 @@ Template: `templates/task-contract.md`. Reference implementation: `tools/contrac
 
 Numbers count only when recomputed or traced to original records. A worker's self-reported numbers, scores, and completion status are not evidence; key figures are independently recomputed by the orchestrator or checked against the original source. Reference implementation: `tools/numeric_claim_check.py` flags every number in a report that does not trace to the source data file.
 
-Template: `templates/delivery-manifest.md`. Reference implementation for layer 1: `tools/manifest_check.py` verifies that every artifact in a delivery exists and its sha256 matches the manifest.
+Template: `templates/delivery-manifest.md`. Reference implementations: layer 1 — `tools/manifest_check.py` verifies that every artifact in a delivery exists and its sha256 matches the manifest; layer 3 — `templates/shadow-review.md` plus `tools/review_check.py`, which enforces the review's shape (cross-vendor only, binary verdict, evidence on every finding, no self-assessment scores). All tools ship with adversarial self-tests in `tests/`.
 
 ### 5. Event-driven progression: no polling for progress
 
