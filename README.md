@@ -9,6 +9,7 @@ Multi-window launchers (the Orca class of tools) get a team of agents running at
 This repository is a Skill for [Muse](https://muse.ai) that turns a long-lived personal agent into the orchestrator of that seam layer:
 
 - **Role ring** — Plan / Execute / Review / Optimize / Re-review, plus two pre-roles (a breakdown seat that only writes briefs and contracts, a resource seat that only assembles minimal context packs). Roles are fixed; the vendor or model filling a seat is swappable by capability.
+- **Adapters** — every vendor's product (CLI, API, local service) is driven differently; an adapter per worker absorbs all of that difference. The orchestrator only speaks one protocol: task packs (contracts) in, delivery receipts (manifests) out. Each adapter declares its capabilities and quota reading and carries a liveness probe; swapping a worker means swapping only its adapter. (Mechanism specified in the SKILL; no generic reference implementation ships — adapters are bound to real products by nature, and the author's own layer is still being completed: three of four workers verified, one awaiting access.)
 - **Contract binding** — every job starts from a versioned task contract (goal, hard metrics, budget, stop conditions, delivery format). The worker receipts the version before starting; a revision voids all old packs. No contract, no work.
 - **Minimal context packs** — workers receive only what the job needs, and references travel as originals: dispatch passes a storage address, a sha256 fingerprint and a timestamp, never a summary. A summary is distortion.
 - **Three-layer verification** — a delivery manifest verifies identity, automated checks verify physique (format, spec, tests), and a cross-vendor shadow review verifies content. The producer never reviews itself; numbers count only when recomputed or traced to original records.
@@ -138,6 +139,7 @@ MIT — see [LICENSE](LICENSE).
 这个仓库是一个给 [Muse](https://muse.ai) 用的 Skill，把一个长期在线的 personal agent 变成这一层接缝的编排者：
 
 - **角色环**——规划 / 执行 / 审查 / 优化 / 复审，外加两个前置位（拆书位只写任务书和契约，资源位只配最小资料包）。角色固定，坐哪个座位的厂商和模型按能力可换。
+- **转接头**——每家厂商的产品（CLI、API、本地服务）调法各不相同，每个执行位配一个转接头，把差异全吸在转接头里。调度层只面对一套统一协议：任务包（契约）进、交付回执（面单）出。每个转接头声明自己的能力与额度读法、带探针验活；换执行位只换它的转接头，调度链不动。（机制在 SKILL 里讲明；不随包提供通用参考实现——转接头必然绑定具体产品的真实接入方式，通用骨架意义有限；作者自家这层也仍在补齐：四个执行位验过三个、剩一个等接入。）
 - **契约绑定**——每件活开工前先有一份带版本的任务契约（目标、硬指标、预算、停机条件、交付格式）。执行位开工先回执确认版本；契约改版，旧包全部作废。无契约，不开工。
 - **最小资料包**——执行位只拿这件活用得着的东西，参考物以原件形式传递：调度只传存放地址、sha256 指纹和时间戳，绝不传摘要。摘要即失真。
 - **校验三层**——交付面单验身份，自动检查验体格（格式、规格、测试），跨厂商影子审验内容。产出者永不自审；数字只认复算和原始记录。

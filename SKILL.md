@@ -24,6 +24,17 @@ The general role ring has five seats: **Plan → Execute → Review → Optimize
 
 Roles are posts, not models. Who currently fills each seat — which vendor, which model, what they are good at, their quota and cost profile — is recorded in the roster (`templates/role-roster.md`). Swapping a vendor or model changes only the roster, never the process. Assign by capability, not by brand: self-contained, independently re-checkable work goes to the cheap and fast; multi-file, long-chain hard work goes to the one with stamina; review always goes to a different vendor than the producer.
 
+### Adapters: one protocol, every vendor behind a plug
+
+Each vendor's product is driven differently — a CLI here, an API there, a local service somewhere else; different invocation, authentication, quota reading, and output format. The framework absorbs all of that difference in an **adapter layer** between the orchestrator and the workers:
+
+- Every worker connects through its own adapter. The adapter translates the product's native way of being driven into the framework's one protocol, and back.
+- The orchestration layer only ever sees the unified protocol: on one side, a task pack in one format (the contract, element 2); on the other side, a delivery receipt in one format (the manifest, element 4). Dispatch, supervision, and acceptance code never contains a vendor's name.
+- Each adapter declares its own capabilities and its own way of reading quota, and carries a liveness probe: before dispatch, the orchestrator asks the adapter "are you alive, and how much room is left" — in the adapter's own terms, reported back in the protocol's terms.
+- When a worker dies, is replaced, or a vendor changes its interface, only that worker's adapter changes. The dispatch chain, the contracts, and the verification layers do not move.
+
+**Status, honestly:** this package ships no reference implementation for adapters, deliberately — an adapter is by nature bound to one product's real access method, so a generic skeleton would be theatre. In the author's own running system this layer is still being completed: three of four worker adapters are verified end-to-end, the fourth is waiting on access. Treat the adapter layer as a specified mechanism with a partial implementation, not a finished component.
+
 ### 2. Contract binding: no contract, no work
 
 Every job gets a task contract before work starts, containing at least: the goal, hard metrics, the budget (element 7), stop conditions, the delivery format, and a contract version identifier.
