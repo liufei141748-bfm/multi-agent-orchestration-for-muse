@@ -7,6 +7,9 @@ Minimal, dependency-free Python 3 implementations of the three gates the SKILL d
 | `contract_check.py` | No contract, no work: validates that a task contract JSON carries every required field (goal, hard metrics, budget, stop conditions, delivery format, version) | 2 · Contract binding |
 | `budget_guard.py` | Budget gate: a per-job step/cost ledger; `check` refuses (exit 3) before a step that would exceed the ceiling, `charge` records actuals | 7 · Budget gates |
 | `manifest_check.py` | Verification layer 1: every delivered artifact exists and its sha256 matches the delivery manifest; `--make` generates a manifest skeleton | 4 · Three-layer verification |
+| `dispatch_ledger.py` | One authoritative registry for task state: dispatch registers the task immediately; a second active registration of the same task is refused (exit 2) | 6 · Externalized memory / hard problem: duplicate dispatch |
+| `numeric_claim_check.py` | Flags every number in a report that does not trace to the source data file — where fabricated figures hide | 4 · numbers count only when traceable |
+| `handover_digest.py` | Renders a handover digest from a small state JSON, so a fresh window picks up where the last stopped | 6 · Externalized memory |
 
 ## Quick smoke test
 

@@ -20,9 +20,40 @@ The SKILL also maps the five hard problems of multi-agent orchestration (context
 
 Launchers solve the mould problem; this Skill solves the seam problem above the mould. They stack: launch your agents with any launcher, govern their collaboration with this framework. Orchestration by an agent, instead of orchestration by a human sitting at a console — the orchestrator here is Muse itself, and the human only supplies intent and decisions.
 
+## Architecture
+
+```mermaid
+flowchart TB
+    U["User — intent & decisions only"]
+    O["Orchestrator · Muse<br/>dispatch, supervision, acceptance"]
+    B["Breakdown seat<br/>brief + contract only"]
+    R["Resource seat<br/>minimal context pack only"]
+    W1["Worker A · vendor 1"]
+    W2["Worker B · vendor 2"]
+    W3["Worker C · vendor 3"]
+    V["Three-layer verification<br/>manifest → automated checks → cross-vendor shadow review"]
+    M[("Externalized memory<br/>rules · ledger · handover digests")]
+    G{"Contract + budget gates<br/>enforced by tools/"}
+
+    U -->|"intent"| O
+    O --> B --> R --> G
+    G -->|"work pack + contract version"| W1
+    G --> W2
+    G --> W3
+    W1 -->|"delivery + manifest"| V
+    W2 --> V
+    W3 --> V
+    V -->|"pass: book & close"| O
+    V -->|"fail: rework under the same contract"| G
+    O <-->|"read state / write ledger"| M
+    O -->|"verified result, in plain words"| U
+```
+
+The orchestrator never does the heavy work itself and never trusts a self-report: workers deliver against a contract, verification is layered, and all state lives in files — so windows can rotate, workers can be swapped, and nothing depends on one conversation's memory.
+
 ## Reference tools
 
-`tools/` carries minimal, dependency-free Python 3 implementations of the three gates: `contract_check.py` (no contract, no work), `budget_guard.py` (step/cost ceiling enforced, exit 3 on overrun) and `manifest_check.py` (sha256 fingerprint verification for deliveries). See `tools/README.md` for usage and a smoke test. A checker nobody runs is decoration — wire them into your dispatch flow so a failing gate actually blocks the next step.
+`tools/` carries minimal, dependency-free Python 3 implementations of the gates: `contract_check.py` (no contract, no work), `budget_guard.py` (step/cost ceiling enforced, exit 3 on overrun), `manifest_check.py` (sha256 fingerprint verification for deliveries), `dispatch_ledger.py` (single registry that refuses duplicate dispatch), `numeric_claim_check.py` (flags report numbers with no source) and `handover_digest.py` (renders handover digests from state). See `tools/README.md` for usage and a smoke test. A checker nobody runs is decoration — wire them into your dispatch flow so a failing gate actually blocks the next step.
 
 ## Install
 

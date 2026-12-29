@@ -48,7 +48,7 @@ Template: `templates/task-contract.md`. Reference implementation: `tools/contrac
 | Automated checks | Physique: format, spec, size, tests | Scripts/checkers run the hard fields; only passing work reaches the next layer |
 | Shadow review | Content: is it on-brief, is it hollow | An agent from a different vendor than the producer reviews independently; the producer never reviews itself |
 
-Numbers count only when recomputed or traced to original records. A worker's self-reported numbers, scores, and completion status are not evidence; key figures are independently recomputed by the orchestrator or checked against the original source.
+Numbers count only when recomputed or traced to original records. A worker's self-reported numbers, scores, and completion status are not evidence; key figures are independently recomputed by the orchestrator or checked against the original source. Reference implementation: `tools/numeric_claim_check.py` flags every number in a report that does not trace to the source data file.
 
 Template: `templates/delivery-manifest.md`. Reference implementation for layer 1: `tools/manifest_check.py` verifies that every artifact in a delivery exists and its sha256 matches the manifest.
 
@@ -63,6 +63,8 @@ Template: `templates/delivery-manifest.md`. Reference implementation for layer 1
 - Rules, ledgers, handover digests, and project state all live as the user's own files — never inside one window's context.
 - Windows can rotate and be archived without losing memory: a new window reads the handover digest and state files before starting work.
 - Every closed job is entered into the master ledger: consumption, deliverables, evidence, first-pass or rework. The ledger accepts only verifiable evidence.
+
+Reference implementations: `tools/dispatch_ledger.py` (the single registry for task state; a duplicate active registration is refused) and `tools/handover_digest.py` (renders a handover digest from a state file).
 
 Template: `templates/handover-digest.md`
 
