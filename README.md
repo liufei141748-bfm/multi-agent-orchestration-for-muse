@@ -25,6 +25,9 @@ Launchers solve the mould problem; this Skill solves the seam problem above the 
 
 ## Architecture
 
+<img src="docs/architecture-en.svg" alt="Architecture diagram" width="900">
+
+<details><summary>Mermaid source (renders on github.com web; the image above is the same diagram for app readers)</summary>
 ```mermaid
 flowchart TB
     U["User — intent & decisions only"]
@@ -51,6 +54,7 @@ flowchart TB
     O <-->|"read state / write ledger"| M
     O -->|"verified result, in plain words"| U
 ```
+</details>
 
 The orchestrator never does the heavy work itself and never trusts a self-report: workers deliver against a contract, verification is layered, and all state lives in files — so windows can rotate, workers can be swapped, and nothing depends on one conversation's memory.
 
@@ -155,6 +159,9 @@ SKILL 里还把多 Agent 编排的五个硬问题（上下文污染、Agent 之�
 
 ## 架构图
 
+<img src="docs/architecture-zh.svg" alt="架构图" width="900">
+
+<details><summary>Mermaid 源码（github.com 网页版可直接渲染；上方图片是同一张图，供 App 读者）</summary>
 ```mermaid
 flowchart TB
     U["用户 —— 只出意图和拍板"]
@@ -181,6 +188,7 @@ flowchart TB
     O <-->|"读状态 / 写账本"| M
     O -->|"验过的结论，人话回报"| U
 ```
+</details>
 
 调度位自己不下场干重活，也永不轻信自报：执行位按契约交付，校验分层进行，所有状态都落在文件里——所以窗口可以轮换、执行位可以替换，任何事都不依赖某一次对话的记忆。
 
